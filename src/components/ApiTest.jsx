@@ -2,7 +2,7 @@
 import { useState } from "react";
 import axios from "axios";
 import Button from "./Button.jsx";
-import { deletePost } from "../services/blogApi";
+import { deletePost } from "../services/blogApi.js";
 
 function ApiTest() {
     const endpoint = "https://novi-backend-api-wgsgz.ondigitalocean.app/api/blogposts";
@@ -79,7 +79,7 @@ function ApiTest() {
 
     async function handleDeletePost() {
         try {
-            await deletePost(23);
+            await deletePost(24);
             console.log("Blogpost succesvol verwijderd!");
         } catch (error) {
             console.error("Er is iets misgegaan:", error.response?.data || error);

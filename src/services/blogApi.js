@@ -12,3 +12,7 @@ export async function deletePost(id) {
     return response.data;
 }
 
+export async function getAllPosts() {
+    const response = await axios.get(endpoint, config);
+    return response.data;
+}

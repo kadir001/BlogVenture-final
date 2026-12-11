@@ -2,7 +2,7 @@
 import { useState } from "react";
 import axios from "axios";
 import Button from "./Button.jsx";
-import { deletePost } from "../services/blogApi.js";
+import { deletePost, getAllPosts } from "../services/blogApi.js";
 
 function ApiTest() {
     const endpoint = "https://novi-backend-api-wgsgz.ondigitalocean.app/api/blogposts";
@@ -86,6 +86,15 @@ function ApiTest() {
         }
     }
 
+    async function handleGetAllPosts() {
+        try {
+            const posts = await getAllPosts();
+            console.log(posts);
+        } catch (error) {
+            console.error("Er is iets misgegaan:", error.response?.data || error);
+        }
+    }
+
     return (
         <section>
 
@@ -103,6 +112,10 @@ function ApiTest() {
 
             <Button onClick={handleDeletePost}>
                 Verwijder blogpost 23
+            </Button>
+
+            <Button onClick={handleGetAllPosts}>
+                Haal alle blogposts op
             </Button>
 
             {selectedPost && (

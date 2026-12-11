@@ -1,0 +1,60 @@
+
+.blog-detail {
+    max-width: 850px;
+    margin: 50px auto;
+    padding: 0 24px;
+}
+
+.blog-detail h2 {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 30px;
+}
+
+.blog-detail-card {
+    padding: 0 0 30px;
+    border-bottom: 1px solid #e5e9e6;
+}
+
+.blog-detail-card h3 {
+    font-size: 30px;
+    line-height: 1.3;
+    margin: 0 0 12px;
+}
+
+.blog-detail-card h4 {
+    color: #707873;
+    font-size: 18px;
+    font-weight: normal;
+    margin-bottom: 28px;
+}
+
+.blog-detail-card p {
+    line-height: 1.8;
+    white-space: pre-wrap;
+}
+
+.success-message {
+    padding: 18px 0;
+    border-top: 1px solid #c5e5ce;
+    border-bottom: 1px solid #c5e5ce;
+    color: #28643e;
+}
+
+.back-link {
+    color: #28643e;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+.error-message {
+    color: #a83232;
+    padding: 12px 0;
+}
+
+.delete-button {
+    margin-top: 25px;
+}

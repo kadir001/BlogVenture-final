@@ -1,7 +1,11 @@
 
-function Button({ children, onClick }) {
+function Button({ children, onClick, className = "", type = "button" }) {
     return (
-        <button onClick={onClick}>
+        <button
+            type={type}
+            className={`button ${className}`}
+            onClick={onClick}
+        >
             {children}
         </button>
     );

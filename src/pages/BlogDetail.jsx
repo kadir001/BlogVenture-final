@@ -1,9 +1,8 @@
 
 import { useState, useEffect } from "react";
-import { useParams } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
 import { getPostById, deletePost } from "../services/blogApi.js";
-import { Link } from "react-router-dom";
-
+import "./BlogDetail.css";
 
 function BlogDetail() {
     const { id } = useParams();
@@ -11,6 +10,7 @@ function BlogDetail() {
     const [post, setPost] = useState(null);
     const [error, setError] = useState(false);
     const [deleteSuccess, setDeleteSuccess] = useState(false);
+    const [deleteError, setDeleteError] = useState(false);
 
     useEffect(() => {
         async function fetchPost() {
@@ -32,6 +32,8 @@ function BlogDetail() {
 
     async function handleDelete() {
         try {
+            setDeleteError(false);
+
             await deletePost(id);
             setDeleteSuccess(true);
         } catch (error) {
@@ -41,34 +43,51 @@ function BlogDetail() {
     }
 
     return (
-        <div>
+        <main className="blog-detail">
+
             <h2>Blogpost</h2>
 
             {error && (
-                <p>
+                <p className="error-message">
                     Het ophalen van deze blogpost is mislukt.
                     Probeer het later opnieuw.
                 </p>
             )}
 
-            {post && Object.keys(post).length > 0 && (
-                <article>
-                    <h3>{post.title}</h3>
-                    <h4>{post.subtitle}</h4>
-                    <p>{post.content}</p>
-                </article>
-            )}
-            {deleteSuccess && (
-                <div>
+            {deleteSuccess ? (
+                <div className="success-message">
                     <p>De blogpost is succesvol verwijderd.</p>
-                    <Link to="/">Terug naar het blogoverzicht</Link>
+                    <Link to="/" className="back-link">
+                        Terug naar het blogoverzicht
+                    </Link>
                 </div>
-            )}
-            <button onClick={handleDelete}>
-                Blogpost verwijderen
-            </button>
-        </div>
+            ) : (
+                <>
+                    {post && Object.keys(post).length > 0 && (
+                        <article className="blog-detail-card">
+                            <h3>{post.title}</h3>
+                            <h4>{post.subtitle}</h4>
+                            <p>{post.content}</p>
+                        </article>
+                    )}
 
+                    {deleteError && (
+                        <p className="error-message">
+                            Het verwijderen van de blogpost is mislukt.
+                            Probeer het opnieuw.
+                        </p>
+                    )}
+
+                    <button
+                        className="delete-button"
+                        onClick={handleDelete}
+                    >
+                        Blogpost verwijderen
+                    </button>
+                </>
+            )}
+
+        </main>
     );
 }
 

@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { getAllPosts } from "../services/blogApi.js";
 import { Link } from "react-router-dom";
+import BlogForm from "../components/BlogForm.jsx";
 
 function BlogOverview() {
     const [posts, setPosts] = useState([]);
@@ -21,6 +22,10 @@ function BlogOverview() {
 
     return (
         <div>
+
+            <h2>Nieuwe blogpost</h2>
+            <BlogForm />
+
             <h2>Blogoverzicht</h2>
 
 

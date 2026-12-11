@@ -34,3 +34,13 @@ export async function updatePost(id, updatedPost) {
 
     return response.data;
 }
+
+export async function createPost(newPost) {
+    const response = await axios.post(
+        endpoint,
+        newPost,
+        config
+    );
+
+    return response.data;
+}

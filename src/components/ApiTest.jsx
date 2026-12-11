@@ -1,6 +1,7 @@
 
 import { useState } from "react";
 import axios from "axios";
+import Button from "./Button.jsx";
 
 function ApiTest() {
     const endpoint = "https://novi-backend-api-wgsgz.ondigitalocean.app/api/blogposts";
@@ -77,12 +78,19 @@ function ApiTest() {
 
     return (
         <section>
-            <button onClick={fetchData}>
-                Haal alle posts op
-            </button>
-            <button onClick={getPostById}>
+
+            <Button onClick={fetchData}>
+                Controleer alle blogposts
+            </Button>
+
+            <Button onClick={getPostById}>
                 Haal blogpost 6 op
-            </button>
+            </Button>
+
+            <Button onClick={addPost}>
+                Nieuwe blogpost toevoegen
+            </Button>
+
             {selectedPost && (
                 <article>
                     <h2>{selectedPost.title}</h2>
@@ -90,9 +98,7 @@ function ApiTest() {
                     <p>{selectedPost.content}</p>
                 </article>
             )}
-            <button onClick={addPost}>
-                Nieuwe blogpost toevoegen
-            </button>
+
             {error && (
                 <p>Er is iets misgegaan bij het ophalen.</p>
             )}

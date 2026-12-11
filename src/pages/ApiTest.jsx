@@ -157,12 +157,7 @@ function ApiTest() {
                 <p>Het ophalen van de blogposts is mislukt. Probeer het later opnieuw.</p>
             )}
 
-            {Array.isArray(data) && data.map((post) => (
-                <article key={post.id}>
-                    <h2>{post.title}</h2>
-                    <p>{post.subtitle}</p>
-                </article>
-            ))}
+
         </section>
     );
 }

@@ -1,4 +1,6 @@
+
 import axios from "axios";
+
 const endpoint = "https://novi-backend-api-wgsgz.ondigitalocean.app/api/blogposts";
 const projectId = "fa0f33b9-160d-4433-a9ac-013d6ed9f4d7";
 
@@ -7,13 +9,19 @@ const config = {
         "novi-education-project-id": projectId
     }
 };
-export async function deletePost(id) {
-    const response = await axios.delete(`${endpoint}/${id}`, config);
-    return response.data;
-}
 
 export async function getAllPosts() {
     const response = await axios.get(endpoint, config);
+    return response.data;
+}
+
+export async function getPostById(id) {
+    const response = await axios.get(`${endpoint}/${id}`, config);
+    return response.data;
+}
+
+export async function deletePost(id) {
+    const response = await axios.delete(`${endpoint}/${id}`, config);
     return response.data;
 }
 

@@ -1,15 +1,19 @@
 import './App.css'
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import BlogOverview from "./pages/BlogOverview.jsx";
-
-import ApiTest from "./pages/ApiTest.jsx";
+import BlogDetail from "./pages/BlogDetail.jsx";
+//import ApiTest from "./pages/ApiTest.jsx";
 
 
 function App() {
   return (
     <>
-        <h1>Mijn blogplatform</h1>
-        <BlogOverview />
-        <ApiTest />
+        <BrowserRouter>
+            <Routes>
+                <Route path="/" element={<BlogOverview />} />
+                <Route path="/blogposts/:id" element={<BlogDetail />} />
+            </Routes>
+        </BrowserRouter>
     </>
   )
 }

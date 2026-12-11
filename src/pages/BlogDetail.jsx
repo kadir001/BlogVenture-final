@@ -1,13 +1,16 @@
 
 import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
-import { getPostById } from "../services/blogApi.js";
+import { getPostById, deletePost } from "../services/blogApi.js";
+import { Link } from "react-router-dom";
+
 
 function BlogDetail() {
     const { id } = useParams();
 
     const [post, setPost] = useState(null);
     const [error, setError] = useState(false);
+    const [deleteSuccess, setDeleteSuccess] = useState(false);
 
     useEffect(() => {
         async function fetchPost() {
@@ -27,6 +30,16 @@ function BlogDetail() {
         fetchPost();
     }, [id]);
 
+    async function handleDelete() {
+        try {
+            await deletePost(id);
+            setDeleteSuccess(true);
+        } catch (error) {
+            console.error("Verwijderen mislukt:", error);
+            setDeleteError(true);
+        }
+    }
+
     return (
         <div>
             <h2>Blogpost</h2>
@@ -45,7 +58,17 @@ function BlogDetail() {
                     <p>{post.content}</p>
                 </article>
             )}
+            {deleteSuccess && (
+                <div>
+                    <p>De blogpost is succesvol verwijderd.</p>
+                    <Link to="/">Terug naar het blogoverzicht</Link>
+                </div>
+            )}
+            <button onClick={handleDelete}>
+                Blogpost verwijderen
+            </button>
         </div>
+
     );
 }
 

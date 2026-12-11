@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { getAllPosts } from "../services/blogApi.js";
+import { Link } from "react-router-dom";
 
 function BlogOverview() {
     const [posts, setPosts] = useState([]);
@@ -22,12 +23,18 @@ function BlogOverview() {
         <div>
             <h2>Blogoverzicht</h2>
 
+
             {Array.isArray(posts) && posts.map((post) => (
                 <article key={post.id}>
-                    <h3>{post.title}</h3>
+                    <h3>
+                        <Link to={`/blogposts/${post.id}`}>
+                            {post.title}
+                        </Link>
+                    </h3>
                     <p>{post.subtitle}</p>
                 </article>
             ))}
+
         </div>
     );
 }

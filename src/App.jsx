@@ -4,7 +4,6 @@ import BlogOverview from "./pages/BlogOverview.jsx";
 import BlogDetail from "./pages/BlogDetail.jsx";
 //import ApiTest from "./pages/ApiTest.jsx";
 
-
 function App() {
   return (
     <>

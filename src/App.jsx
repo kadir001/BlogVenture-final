@@ -1,6 +1,6 @@
 import './App.css'
 
-import ApiTest from "./components/ApiTest.jsx";
+import ApiTest from "./pages/ApiTest.jsx";
 
 
 function App() {

@@ -49,6 +49,32 @@ function ApiTest() {
     }
 
 
+    async function addPost() {
+        const newPost = {
+            title: "Mijn nieuwe blogpost",
+            subtitle: "Een bericht toegevoegd via Axios",
+            content: "Dit is de inhoud van mijn nieuwe blogpost. Ik voeg dit bericht toe met een POST-request aan de NOVI Dynamic API.",
+            author: "Kadir",
+            readTime: 2,
+            comments: 0,
+            shares: 0
+        };
+
+        try {
+            const response = await axios.post(endpoint, newPost, {
+                headers: {
+                    "novi-education-project-id": projectId
+                }
+            });
+
+            console.log("Blogpost succesvol toegevoegd!");
+            console.log(response.data);
+
+        } catch (error) {
+            console.error("Er is iets misgegaan:", error.response?.data || error);
+        }
+    }
+
     return (
         <section>
             <button onClick={fetchData}>
@@ -64,6 +90,9 @@ function ApiTest() {
                     <p>{selectedPost.content}</p>
                 </article>
             )}
+            <button onClick={addPost}>
+                Nieuwe blogpost toevoegen
+            </button>
             {error && (
                 <p>Er is iets misgegaan bij het ophalen.</p>
             )}

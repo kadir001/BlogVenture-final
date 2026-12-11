@@ -16,3 +16,13 @@ export async function getAllPosts() {
     const response = await axios.get(endpoint, config);
     return response.data;
 }
+
+export async function updatePost(id, updatedPost) {
+    const response = await axios.put(
+        `${endpoint}/${id}`,
+        updatedPost,
+        config
+    );
+
+    return response.data;
+}

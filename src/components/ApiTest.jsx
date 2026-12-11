@@ -3,6 +3,7 @@ import { useState } from "react";
 import axios from "axios";
 import Button from "./Button.jsx";
 import { deletePost, getAllPosts } from "../services/blogApi.js";
+import { updatePost } from "../services/blogApi.js";
 
 function ApiTest() {
     const endpoint = "https://novi-backend-api-wgsgz.ondigitalocean.app/api/blogposts";
@@ -95,6 +96,26 @@ function ApiTest() {
         }
     }
 
+    async function handleUpdatePost() {
+        try {
+            const posts = await getAllPosts();
+            const firstPost = posts[0];
+
+            const updatedPost = {
+                ...firstPost,
+                subtitle: "Deze subtitle is aangepast met PUT"
+            };
+
+            const result = await updatePost(firstPost.id, updatedPost);
+
+            console.log("Blogpost succesvol aangepast!");
+            console.log(result);
+
+        } catch (error) {
+            console.error("Er is iets misgegaan:", error.response?.data || error);
+        }
+    }
+
     return (
         <section>
 
@@ -118,6 +139,10 @@ function ApiTest() {
                 Haal alle blogposts op
             </Button>
 
+            <Button onClick={handleUpdatePost}>
+                Wijzig subtitle van eerste blogpost
+            </Button>
+
             {selectedPost && (
                 <article>
                     <h2>{selectedPost.title}</h2>
@@ -125,6 +150,8 @@ function ApiTest() {
                     <p>{selectedPost.content}</p>
                 </article>
             )}
+
+
 
             {error && (
                 <p>Er is iets misgegaan bij het ophalen.</p>

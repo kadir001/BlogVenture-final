@@ -9,7 +9,7 @@ function ApiTest() {
     const endpoint = "https://novi-backend-api-wgsgz.ondigitalocean.app/api/blogposts";
 
     const projectId = "fa0f33b9-160d-4433-a9ac-013d6ed9f4d7";
-    const token = "JOUW_JWT_TOKEN";
+    // const token = "JOUW_JWT_TOKEN";
 
     const [data, setData] = useState([]);
     const [error, setError] = useState(false);
@@ -22,7 +22,7 @@ function ApiTest() {
             const response = await axios.get(endpoint, {
                 headers: {
                     "novi-education-project-id": projectId,
-                    "Authorization": `Bearer ${token}`
+                   // "Authorization": `Bearer ${token}`
                 }
             });
 
@@ -154,10 +154,10 @@ function ApiTest() {
 
 
             {error && (
-                <p>Er is iets misgegaan bij het ophalen.</p>
+                <p>Het ophalen van de blogposts is mislukt. Probeer het later opnieuw.</p>
             )}
 
-            {data.map((post) => (
+            {Array.isArray(data) && data.map((post) => (
                 <article key={post.id}>
                     <h2>{post.title}</h2>
                     <p>{post.subtitle}</p>

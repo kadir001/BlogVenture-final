@@ -1,7 +1,7 @@
 
 import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
-import { getPostById, deletePost } from "../services/blogApi.js";
+import { getPostById, deletePost } from "../../services/blogApi.js";
 import "./BlogDetail.css";
 
 function BlogDetail() {

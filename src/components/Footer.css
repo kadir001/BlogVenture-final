@@ -1,0 +1,9 @@
+.site-footer {
+    padding: 1.25rem max(1.5rem, calc((100% - 1100px) / 2));
+    color: var(--color-secondary);
+    background: #dff1e3;
+    border-top: 1px solid #c8e3cf;
+    font-size: 0.9rem;
+}
+
+.site-footer p { margin: 0; }

@@ -1,7 +1,7 @@
 
 import "./BlogForm.css";
 import { useState } from "react";
-import { createPost } from "../services/blogApi.js";
+import { createPost } from "../../services/blogApi.js";
 import { Link } from "react-router-dom";
 
 function BlogForm() {

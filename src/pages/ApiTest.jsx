@@ -1,7 +1,7 @@
 
 import { useState } from "react";
 import axios from "axios";
-import Button from "../components/Button.jsx";
+import Button from "../components/Button/Button.jsx";
 import { deletePost, getAllPosts } from "../services/blogApi.js";
 import { updatePost } from "../services/blogApi.js";
 

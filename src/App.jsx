@@ -3,8 +3,8 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import BlogOverview from "./pages/BlogOverview.jsx";
 import BlogDetail from "./pages/BlogDetail.jsx";
 //import ApiTest from "./pages/ApiTest.jsx";
-import Header from "./components/Header.jsx";
-import Footer from "./components/Footer.jsx";
+import Header from "./components/Header/Header.jsx";
+import Footer from "./components/Footer/Footer.jsx";
 
 function App() {
   return (
@@ -16,7 +16,7 @@ function App() {
                 <Route path="/" element={<BlogOverview />} />
                 <Route path="/blogposts/:id" element={<BlogDetail />} />
             </Routes>
-
+            <a href="#">Home ↑</a>
             <Footer />
         </BrowserRouter>
     </>

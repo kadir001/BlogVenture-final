@@ -4,7 +4,7 @@ import { useState } from "react";
 import { createPost } from "../../services/blogApi.js";
 import { Link } from "react-router-dom";
 
-function BlogForm() {
+function BlogForm({ onPostCreated }) {
     const [formData, setFormData] = useState({
         title: "",
         subtitle: "",
@@ -40,6 +40,7 @@ function BlogForm() {
             console.log("Blogpost succesvol toegevoegd:", data);
             setCreatedPostId(data.id);
             setSuccess(true);
+            onPostCreated();
 
         } catch (error) {
             console.error(

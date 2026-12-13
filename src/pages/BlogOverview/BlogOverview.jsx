@@ -7,6 +7,7 @@ import BlogForm from "../../components/BlogForm/BlogForm.jsx";
 
 function BlogOverview() {
     const [posts, setPosts] = useState([]);
+    const [refresh, setRefresh] = useState(0);
 
     useEffect(() => {
         async function fetchPosts() {
@@ -20,7 +21,7 @@ function BlogOverview() {
         }
 
         fetchPosts();
-    }, []);
+    }, [refresh]);
 
 
     return (
@@ -28,7 +29,9 @@ function BlogOverview() {
 
             <section className="blog-form-section">
                 <h2>Nieuwe blogpost</h2>
-                <BlogForm />
+                <BlogForm
+                    onPostCreated={() => setRefresh(refresh + 1)}
+                />
             </section>
 
             <section className="blog-list-section">

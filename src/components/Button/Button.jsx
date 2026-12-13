@@ -1,10 +1,10 @@
-
-function Button({ children, onClick, className = "", type = "button" }) {
+function Button({ children, onClick, disabled, className, type }) {
     return (
         <button
-            type={type}
-            className={`button ${className}`}
             onClick={onClick}
+            disabled={disabled}
+            className={className}
+            type={type}
         >
             {children}
         </button>

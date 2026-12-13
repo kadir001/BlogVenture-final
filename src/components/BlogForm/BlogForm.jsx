@@ -3,6 +3,7 @@ import "./BlogForm.css";
 import { useState } from "react";
 import { createPost } from "../../services/blogApi.js";
 import { Link } from "react-router-dom";
+import Button from "../Button/Button.jsx";
 
 function BlogForm({ onPostCreated }) {
     const [formData, setFormData] = useState({
@@ -112,9 +113,9 @@ function BlogForm({ onPostCreated }) {
                         </p>
                     )}
 
-                    <button type="submit">
+                    <Button type="submit">
                         Blogpost toevoegen
-                    </button>
+                    </Button>
 
                 </form>
             )}

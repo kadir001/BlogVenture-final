@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import { getPostById, deletePost } from "../../services/blogApi.js";
 import "./BlogDetail.css";
+import Button from "../../components/Button/Button.jsx";
 
 function BlogDetail() {
     const { id } = useParams();
@@ -96,15 +97,14 @@ function BlogDetail() {
                                 </p>
                             )}
 
-                            <button
-                                className="delete-button"
+                            <Button
+                                className="button button-delete"
                                 onClick={handleDelete}
                                 disabled={deleting}
+                                type="button"
                             >
-                                {deleting
-                                    ? "Blogpost wordt verwijderd..."
-                                    : "Blogpost verwijderen"}
-                            </button>
+                                {deleting ? "Blogpost wordt verwijderd..." : "Blogpost verwijderen"}
+                            </Button>
                         </>
                     )}
                 </>

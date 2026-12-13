@@ -1,0 +1,59 @@
+
+.blog-form {
+    width: 100%;
+}
+
+.blog-form form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group label {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 11px 10px;
+    font-family: inherit;
+    font-size: 15px;
+    color: #303833;
+    background-color: #ffffff;
+    border: 1px solid #cfd6d1;
+    border-radius: 0;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #28643e;
+}
+
+.form-group textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+.form-success {
+    padding: 15px 0;
+    color: #28643e;
+    border-top: 1px solid #c5e5ce;
+    border-bottom: 1px solid #c5e5ce;
+}
+
+.form-success a {
+    color: #28643e;
+}
+
+.form-error {
+    color: #a83232;
+}

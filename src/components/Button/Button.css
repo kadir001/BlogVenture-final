@@ -1,0 +1,27 @@
+
+.button {
+    background-color: #c5e5ce;
+    color: #28643e;
+    border: 1px solid #c5e5ce;
+    border-radius: 0;
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.button:hover {
+    background-color: #a9d8b6;
+    border-color: #a9d8b6;
+}
+
+.button-delete {
+    background-color: #ffffff;
+    color: #a83232;
+    border: 1px solid #d8b8b8;
+}
+
+.button-delete:hover {
+    background-color: #f8eeee;
+    border-color: #c98e8e;
+}

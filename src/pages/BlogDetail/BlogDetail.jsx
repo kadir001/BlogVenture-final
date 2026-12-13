@@ -66,6 +66,12 @@ function BlogDetail() {
                 </p>
             )}
 
+            {!loading && !error && !post && (
+                <p className="error-message">
+                    Deze blogpost bestaat niet.
+                </p>
+            )}
+
             {deleteSuccess ? (
                 <div className="success-message">
                     <p>De blogpost is succesvol verwijderd.</p>

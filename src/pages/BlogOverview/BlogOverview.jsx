@@ -32,7 +32,7 @@ function BlogOverview() {
 
 
     return (
-        <main className="blog-overview">
+        <main className="blog-overview" id="blog-overview">
 
             <section className="blog-form-section">
                 <h2>Nieuwe blogpost</h2>

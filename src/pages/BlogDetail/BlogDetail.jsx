@@ -11,19 +11,22 @@ function BlogDetail() {
     const [error, setError] = useState(false);
     const [deleteSuccess, setDeleteSuccess] = useState(false);
     const [deleteError, setDeleteError] = useState(false);
+    const [loading, setLoading] = useState(true);
+    const [deleting, setDeleting] = useState(false);
 
     useEffect(() => {
         async function fetchPost() {
             try {
+                setLoading(true);
                 setError(false);
 
                 const data = await getPostById(id);
-                console.log(data);
-
                 setPost(data);
             } catch (error) {
                 console.error("Er is iets misgegaan:", error);
                 setError(true);
+            } finally {
+                setLoading(false);
             }
         }
 
@@ -32,6 +35,7 @@ function BlogDetail() {
 
     async function handleDelete() {
         try {
+            setDeleting(true);
             setDeleteError(false);
 
             await deletePost(id);
@@ -39,6 +43,8 @@ function BlogDetail() {
         } catch (error) {
             console.error("Verwijderen mislukt:", error);
             setDeleteError(true);
+        } finally {
+            setDeleting(false);
         }
     }
 
@@ -46,6 +52,12 @@ function BlogDetail() {
         <main className="blog-detail">
 
             <h2>Blogpost</h2>
+
+            {loading && (
+                <p className="loading-message">
+                    Blogpost laden...
+                </p>
+            )}
 
             {error && (
                 <p className="error-message">
@@ -63,27 +75,32 @@ function BlogDetail() {
                 </div>
             ) : (
                 <>
-                    {post && Object.keys(post).length > 0 && (
-                        <article className="blog-detail-card">
-                            <h3>{post.title}</h3>
-                            <h4>{post.subtitle}</h4>
-                            <p>{post.content}</p>
-                        </article>
-                    )}
+                    {!loading && !error && post && (
+                        <>
+                            <article className="blog-detail-card">
+                                <h3>{post.title}</h3>
+                                <h4>{post.subtitle}</h4>
+                                <p>{post.content}</p>
+                            </article>
 
-                    {deleteError && (
-                        <p className="error-message">
-                            Het verwijderen van de blogpost is mislukt.
-                            Probeer het opnieuw.
-                        </p>
-                    )}
+                            {deleteError && (
+                                <p className="error-message">
+                                    Het verwijderen van de blogpost is mislukt.
+                                    Probeer het opnieuw.
+                                </p>
+                            )}
 
-                    <button
-                        className="delete-button"
-                        onClick={handleDelete}
-                    >
-                        Blogpost verwijderen
-                    </button>
+                            <button
+                                className="delete-button"
+                                onClick={handleDelete}
+                                disabled={deleting}
+                            >
+                                {deleting
+                                    ? "Blogpost wordt verwijderd..."
+                                    : "Blogpost verwijderen"}
+                            </button>
+                        </>
+                    )}
                 </>
             )}
 

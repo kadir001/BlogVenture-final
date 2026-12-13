@@ -8,7 +8,7 @@ import { updatePost } from "../services/blogApi.js";
 function ApiTest() {
     const endpoint = "https://novi-backend-api-wgsgz.ondigitalocean.app/api/blogposts";
 
-    const projectId = "";
+    const projectId = " ";
 
 
     const [data, setData] = useState([]);

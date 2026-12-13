@@ -53,3 +53,18 @@
     color: #707873;
     line-height: 1.6;
 }
+.loading-message,
+.error-message,
+.empty-message {
+    padding: 15px 0;
+    text-align: center;
+}
+
+.loading-message,
+.empty-message {
+    color: #666;
+}
+
+.error-message {
+    color: #b42318;
+}

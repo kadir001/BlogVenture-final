@@ -2,7 +2,7 @@
 import axios from "axios";
 
 const endpoint = "https://novi-backend-api-wgsgz.ondigitalocean.app/api/blogposts";
-const projectId = "";
+const projectId = " ";
 
 const config = {
     headers: {
